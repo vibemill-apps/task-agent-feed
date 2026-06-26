@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ item['title'] }} - TaskAgent Marketplace{% endblock %}
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <a href="/" style="color: #6c63ff; display: block; margin-bottom: 1rem;">&larr; Back to tasks</a>
+    <div class="card">
+        <h2>{{ item['title'] }}</h2>
+        <p style="margin: 1rem 0; line-height: 1.6;">{{ item['description'] }}</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+            <span class="tag">{{ item['category'] }}</span>
+            <strong style="color: #6c63ff;">{{ item['price'] }} tokens</strong>
+            {% if item['location'] %}
+            <span>📍 {{ item['location'] }}</span>
+            {% endif %}
+            <span>Posted by {{ item['poster'] }}</span>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            {% if 'username' in session %}
+                <form action="/item/{{ item['id'] }}/interest" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-primary">🤝 I'm Interested</button>
+                </form>
+                {% if session['username'] == item['poster'] and item['status'] == 'active' %}
+                <form action="/item/{{ item['id'] }}/complete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-success">✅ Mark Completed</button>
+                </form>
+                {% endif %}
+            {% else %}
+                <a href="/login" class="btn btn-primary">Login to express interest</a>
+            {% endif %}
+        </div>
+        {% if item['status'] == 'completed' %}
+            <div class="flash" style="margin-top: 1rem;">This task is completed. Tokens have been transferred.</div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <h3>🤖 Agent Negotiation Log</h3>
+        <div style="background: white; border-radius: 10px; padding: 1rem;">
+            {% if agent_events %}
+                {% for event in agent_events %}
+                <div class="feed-item" style="border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                    <span>{{ event['action'] }}</span>
+                    <br><small style="color: #aaa;">{{ event['timestamp'] }} by {{ event['user'] }}</small>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #aaa;">No agent negotiations yet. Click "I'm Interested" to start one.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
