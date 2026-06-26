@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Post a Task - TaskAgent Marketplace{% endblock %}
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h2>Post a New Task</h2>
+    <form method="POST" action="/post" style="background: white; border-radius: 10px; padding: 2rem; margin-top: 1rem;">
+        <div style="margin-bottom: 1rem;">
+            <label>Title *</label>
+            <input type="text" name="title" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label>Description</label>
+            <textarea name="description" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px;"></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+            <div style="flex: 1;">
+                <label>Category</label>
+                <select name="category" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px;">
+                    {% for cat in categories %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="flex: 1;">
+                <label>Price (tokens)</label>
+                <input type="number" name="price" min="0" value="0" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px;">
+            </div>
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label>Location (optional)</label>
+            <input type="text" name="location" placeholder="e.g. Campus library" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Post Task</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Login - TaskAgent Marketplace{% endblock %}
+{% block content %}
+<div style="max-width: 400px; margin: 3rem auto;">
+    <div class="card">
+        <h2>Set Your Handle</h2>
+        <form method="POST" action="/login">
+            <input type="text" name="username" placeholder="Username" style="width: 100%; padding: 0.5rem; margin: 1rem 0; border: 1px solid #ccc; border-radius: 6px;">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Join Marketplace</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+<!-- fix later -->
